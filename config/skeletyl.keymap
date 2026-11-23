@@ -667,6 +667,15 @@
             bindings = <&sk_shift LSHFT>;
         };
 
+        // Left outer + left inner thumbs (30 + 32) -> hold Navigation / F-keys.
+        // Use the same timeout as the overlapping three-thumb Game combo.
+        combo_left_fn {
+            timeout-ms = <80>;
+            key-positions = <30 32>;
+            layers = <DEFAULT LINUX_MODE MAC_MODE>;
+            bindings = <&mo NAV>;
+        };
+
         tmux {
             timeout-ms = <80>;
             key-positions = <11 12 31>;
@@ -804,7 +813,8 @@
             // cycles while E/R is held; Shift+Tab reverses.
             // R tap = one Ctrl+Tab immediately; R hold = hold Ctrl; the same Tab thumb cycles.
             // T = new tab; A = select all; S = save; F = find
-            // G = undo; Shift+G = redo; Windows uses X=Shift+Del, C=Ctrl+Ins, V=Shift+Ins.
+            // G = undo; Shift+G = redo; Windows uses X=Shift+Del, C=Ctrl+Ins.
+            // Every paste binding sends literal Ctrl+V in all OS modes.
             // Tap H/L = word back/forward; hold H/L = line start/end; Shift selects.
             // K/J = history back/forward, matching terminal/Vim history direction.
             // Tap Backspace = delete previous word; hold = delete to line start.
@@ -812,7 +822,7 @@
             bindings = <
 &none  &win_close_reopen  &swh LALT LA(TAB)  &swh LCTRL LC(TAB)  &kp LC(DE_T)        &kp LG(DE_L)  &none  &kp LC(DE_PLUS)  &none  &kp LC(DE_P)
 &kp LC(DE_A)  &kp LC(DE_S)  &none  &kp LC(DE_F)  &win_undo_redo        &win_semantic_h 0 0  &kp LA(RIGHT)  &kp LA(LEFT)  &win_semantic_l 0 0  &win_delete_back 0 0
-&none  &kp LS(DEL)  &kp LC(INS)  &kp LS(INS)  &kp LG(LS(DE_S))      &none  &none  &none  &none  &kp LC(DE_MINS)
+&none  &kp LS(DEL)  &kp LC(INS)  &kp LC(DE_V)  &kp LG(LS(DE_S))      &none  &none  &none  &none  &kp LC(DE_MINS)
                  &lt EXTRA RET  &lt SIGNS SPACE  &sks LCTRL              &shft LSHFT LSHFT  &lt NUMMY SPACE  &fwd EXTRA_NUM TAB
             >;
         };
@@ -821,8 +831,8 @@
             display-name = "Navigation";
             bindings = <
 &sl BLUE  &kp C_VOL_DN  &kp C_MUTE  &kp C_VOL_UP  &kp PG_UP          &mt F11 F1  &mt F12 F2  &hm LSHFT F3  &kp F4  &kp F5
-&kp LC(DE_A)  &kp LS(DEL)  &kp LC(INS)  &kp LS(INS)  &kp LC(DE_Z)  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &kp DEL
-&kp LS(INS)  &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp PSCRN             &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
+&kp LC(DE_A)  &kp LS(DEL)  &kp LC(INS)  &kp LC(DE_V)  &kp LC(DE_Z)  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &kp DEL
+&kp LC(DE_V)  &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp PSCRN             &kp F6  &kp F7  &kp F8  &kp F9  &kp F10
                  &lt EXTRA RET  &lt SIGNS SPACE  &sks LCTRL           &shft LSHFT LSHFT  &lt NUMMY SPACE  &lt NAV TAB
             >;
         };
@@ -898,7 +908,7 @@ SETTINGS_PRIMARY  &kp C_VOL_DN  &kp LC(DE_Z)  &kp C_VOL_UP  &kp PG_UP     &mt F1
             bindings = <
 &trans  &mac_close_reopen  &swh LGUI LG(TAB)  &trans  &kp LG(DE_T)   &kp LC(LG(DE_Q)) &trans &kp LG(DE_PLUS) &trans &kp LG(DE_P)
 &kp LG(DE_A)  &kp LG(DE_S)  &none  &kp LG(DE_F)  &mac_undo_redo  &mac_semantic_h 0 0 &kp LG(RIGHT) &kp LG(LEFT) &mac_semantic_l 0 0 &mac_delete_back 0 0
-&trans  &kp LG(DE_X)  &kp LG(DE_C)  &kp LG(DE_V)  &kp LC(LS(LG(N4)))   &trans &trans &trans &trans &kp LG(DE_MINS)
+&trans  &kp LG(DE_X)  &kp LG(DE_C)  &kp LC(DE_V)  &kp LC(LS(LG(N4)))   &trans &trans &trans &trans &kp LG(DE_MINS)
              &trans &trans &trans   &trans &trans &trans
             >;
         };
@@ -907,7 +917,7 @@ SETTINGS_PRIMARY  &kp C_VOL_DN  &kp LC(DE_Z)  &kp C_VOL_UP  &kp PG_UP     &mt F1
             display-name = "macOS Nav overlay";
             bindings = <
 &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans
-&kp LG(DE_A) &kp LG(DE_X) &kp LG(DE_C) &kp LG(DE_V) &kp LG(DE_Z)   &trans &trans &trans &trans &trans
+&kp LG(DE_A) &kp LG(DE_X) &kp LG(DE_C) &kp LC(DE_V) &kp LG(DE_Z)   &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &kp LC(LS(LG(N4)))   &trans &trans &trans &trans &trans
              &trans &trans &trans   &trans &trans &trans
             >;
