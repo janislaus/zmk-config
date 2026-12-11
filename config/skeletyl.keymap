@@ -817,14 +817,15 @@
             // R tap = one Ctrl+Tab immediately; R hold = hold Ctrl; the same Tab thumb cycles.
             // T = new tab; A = select all; S = save; F = find
             // G = undo; Shift+G = redo; Windows uses X=Shift+Del, C=Ctrl+Ins, V=Shift+Ins.
+            // U = Page Up; M = Page Down (same column on the right hand).
             // Tap H/L = word back/forward; hold H/L = line start/end; Shift selects.
             // K/J = history back/forward, matching terminal/Vim history direction.
             // Tap Backspace = delete previous word; hold = delete to line start.
             // Hold NAV + tap/hold Backspace = delete next word/to line end. Z = lock.
             bindings = <
-&none  &win_close_reopen  &swh LALT LA(TAB)  &swh LCTRL LC(TAB)  &kp LC(DE_T)        &kp LG(DE_L)  &none  &kp LC(DE_PLUS)  &none  &kp LC(DE_P)
+&none  &win_close_reopen  &swh LALT LA(TAB)  &swh LCTRL LC(TAB)  &kp LC(DE_T)        &kp LG(DE_L)  &kp PG_UP  &kp LC(DE_PLUS)  &none  &kp LC(DE_P)
 &kp LC(DE_A)  &kp LC(DE_S)  &none  &kp LC(DE_F)  &win_undo_redo        &win_semantic_h 0 0  &kp LA(RIGHT)  &kp LA(LEFT)  &win_semantic_l 0 0  &win_delete_back 0 0
-&none  &kp LS(DEL)  &kp LC(INS)  &kp LS(INS)  &kp LG(LS(DE_S))      &none  &none  &none  &none  &kp LC(DE_MINS)
+&none  &kp LS(DEL)  &kp LC(INS)  &kp LS(INS)  &kp LG(LS(DE_S))      &none  &kp PG_DN  &none  &none  &kp LC(DE_MINS)
                  &lt EXTRA RET  &lt SIGNS SPACE  &sks LCTRL              &shft LSHFT LSHFT  &lt NUMMY SPACE  &fwd EXTRA_NUM TAB
             >;
         };
