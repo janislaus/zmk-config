@@ -667,13 +667,16 @@
             bindings = <&sk_shift LSHFT>;
         };
 
-        // Left outer + left inner thumbs (30 + 32) -> hold Navigation / F-keys.
+        // Left outer + left inner thumbs (Enter + Ctrl) -> host Globe key.
+        // GLOBE is Consumer 0x0C/0x029D, not Apple's vendor Fn 0x00FF/0x0003.
+        // Sends press/release while held; macOS Fn equivalence is limited.
+        // See docs/macos-globe.md. Navigation remains on the right outer thumb.
         // Use the same timeout as the overlapping three-thumb Game combo.
         combo_left_fn {
             timeout-ms = <80>;
             key-positions = <30 32>;
             layers = <DEFAULT LINUX_MODE MAC_MODE>;
-            bindings = <&mo NAV>;
+            bindings = <&kp GLOBE>;
         };
 
         tmux {
@@ -813,8 +816,7 @@
             // cycles while E/R is held; Shift+Tab reverses.
             // R tap = one Ctrl+Tab immediately; R hold = hold Ctrl; the same Tab thumb cycles.
             // T = new tab; A = select all; S = save; F = find
-            // G = undo; Shift+G = redo; Windows uses X=Shift+Del, C=Ctrl+Ins.
-            // Every paste binding sends literal Ctrl+V in all OS modes.
+            // G = undo; Shift+G = redo; Windows uses X=Shift+Del, C=Ctrl+Ins, V=Shift+Ins.
             // Tap H/L = word back/forward; hold H/L = line start/end; Shift selects.
             // K/J = history back/forward, matching terminal/Vim history direction.
             // Tap Backspace = delete previous word; hold = delete to line start.
@@ -822,7 +824,7 @@
             bindings = <
 &none  &win_close_reopen  &swh LALT LA(TAB)  &swh LCTRL LC(TAB)  &kp LC(DE_T)        &kp LG(DE_L)  &none  &kp LC(DE_PLUS)  &none  &kp LC(DE_P)
 &kp LC(DE_A)  &kp LC(DE_S)  &none  &kp LC(DE_F)  &win_undo_redo        &win_semantic_h 0 0  &kp LA(RIGHT)  &kp LA(LEFT)  &win_semantic_l 0 0  &win_delete_back 0 0
-&none  &kp LS(DEL)  &kp LC(INS)  &kp LC(DE_V)  &kp LG(LS(DE_S))      &none  &none  &none  &none  &kp LC(DE_MINS)
+&none  &kp LS(DEL)  &kp LC(INS)  &kp LS(INS)  &kp LG(LS(DE_S))      &none  &none  &none  &none  &kp LC(DE_MINS)
                  &lt EXTRA RET  &lt SIGNS SPACE  &sks LCTRL              &shft LSHFT LSHFT  &lt NUMMY SPACE  &fwd EXTRA_NUM TAB
             >;
         };
