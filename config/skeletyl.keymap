@@ -911,7 +911,7 @@ SETTINGS_PRIMARY  &kp C_VOL_DN  &kp LC(DE_Z)  &kp C_VOL_UP  &kp PG_UP     &mt F1
             bindings = <
 &trans  &mac_close_reopen  &swh LGUI LG(TAB)  &trans  &kp LG(DE_T)   &kp LC(LG(DE_Q)) &trans &kp LG(DE_PLUS) &trans &kp LG(DE_P)
 &kp LG(DE_A)  &kp LG(DE_S)  &none  &kp LG(DE_F)  &mac_undo_redo  &mac_semantic_h 0 0 &kp LG(RIGHT) &kp LG(LEFT) &mac_semantic_l 0 0 &mac_delete_back 0 0
-&trans  &kp LG(DE_X)  &kp LG(DE_C)  &kp LC(DE_V)  &kp LC(LS(LG(N4)))   &trans &trans &trans &trans &kp LG(DE_MINS)
+&trans  &kp LG(DE_X)  &kp LG(DE_C)  &kp LG(DE_V)  &kp LC(LS(LG(N4)))   &trans &trans &trans &trans &kp LG(DE_MINS)
              &trans &trans &trans   &trans &trans &trans
             >;
         };
@@ -920,7 +920,7 @@ SETTINGS_PRIMARY  &kp C_VOL_DN  &kp LC(DE_Z)  &kp C_VOL_UP  &kp PG_UP     &mt F1
             display-name = "macOS Nav overlay";
             bindings = <
 &trans &trans &trans &trans &trans   &trans &trans &trans &trans &trans
-&kp LG(DE_A) &kp LG(DE_X) &kp LG(DE_C) &kp LC(DE_V) &kp LG(DE_Z)   &trans &trans &trans &trans &trans
+&kp LG(DE_A) &kp LG(DE_X) &kp LG(DE_C) &kp LG(DE_V) &kp LG(DE_Z)   &trans &trans &trans &trans &trans
 &trans &trans &trans &trans &kp LC(LS(LG(N4)))   &trans &trans &trans &trans &trans
              &trans &trans &trans   &trans &trans &trans
             >;
