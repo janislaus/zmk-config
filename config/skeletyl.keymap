@@ -817,6 +817,7 @@
             // R tap = one Ctrl+Tab immediately; R hold = hold Ctrl; the same Tab thumb cycles.
             // T = new tab; A = select all; S = save; F = find
             // G = undo; Shift+G = redo; Windows uses X=Shift+Del, C=Ctrl+Ins, V=Shift+Ins.
+            // D = zoom in; Y = zoom out.
             // U = Page Up; M = Page Down (same column on the right hand).
             // Tap H/L = word back/forward; hold H/L = line start/end; Shift selects.
             // K/J = history back/forward, matching terminal/Vim history direction.
@@ -824,8 +825,8 @@
             // Hold NAV + tap/hold Backspace = delete next word/to line end. Z = lock.
             bindings = <
 &none  &win_close_reopen  &swh LALT LA(TAB)  &swh LCTRL LC(TAB)  &kp LC(DE_T)        &kp LG(DE_L)  &kp PG_UP  &kp LC(DE_PLUS)  &none  &kp LC(DE_P)
-&kp LC(DE_A)  &kp LC(DE_S)  &none  &kp LC(DE_F)  &win_undo_redo        &win_semantic_h 0 0  &kp LA(RIGHT)  &kp LA(LEFT)  &win_semantic_l 0 0  &win_delete_back 0 0
-&none  &kp LS(DEL)  &kp LC(INS)  &kp LS(INS)  &kp LG(LS(DE_S))      &none  &kp PG_DN  &none  &none  &kp LC(DE_MINS)
+&kp LC(DE_A)  &kp LC(DE_S)  &kp LC(DE_PLUS)  &kp LC(DE_F)  &win_undo_redo        &win_semantic_h 0 0  &kp LA(RIGHT)  &kp LA(LEFT)  &win_semantic_l 0 0  &win_delete_back 0 0
+&kp LC(DE_MINS)  &kp LS(DEL)  &kp LC(INS)  &kp LS(INS)  &kp LG(LS(DE_S))      &none  &kp PG_DN  &none  &none  &kp LC(DE_MINS)
                  &lt EXTRA RET  &lt SIGNS SPACE  &sks LCTRL              &shft LSHFT LSHFT  &lt NUMMY SPACE  &fwd EXTRA_NUM TAB
             >;
         };
@@ -910,8 +911,8 @@ SETTINGS_PRIMARY  &kp C_VOL_DN  &kp LC(DE_Z)  &kp C_VOL_UP  &kp PG_UP     &mt F1
             display-name = "macOS Extra semantic overlay";
             bindings = <
 &trans  &mac_close_reopen  &swh LGUI LG(TAB)  &trans  &kp LG(DE_T)   &kp LC(LG(DE_Q)) &trans &kp LG(DE_PLUS) &trans &kp LG(DE_P)
-&kp LG(DE_A)  &kp LG(DE_S)  &none  &kp LG(DE_F)  &mac_undo_redo  &mac_semantic_h 0 0 &kp LG(RIGHT) &kp LG(LEFT) &mac_semantic_l 0 0 &mac_delete_back 0 0
-&trans  &kp LG(DE_X)  &kp LG(DE_C)  &kp LG(DE_V)  &kp LC(LS(LG(N4)))   &trans &trans &trans &trans &kp LG(DE_MINS)
+&kp LG(DE_A)  &kp LG(DE_S)  &kp LG(DE_PLUS)  &kp LG(DE_F)  &mac_undo_redo  &mac_semantic_h 0 0 &kp LG(RIGHT) &kp LG(LEFT) &mac_semantic_l 0 0 &mac_delete_back 0 0
+&kp LG(DE_MINS)  &kp LG(DE_X)  &kp LG(DE_C)  &kp LG(DE_V)  &kp LC(LS(LG(N4)))   &trans &trans &trans &trans &kp LG(DE_MINS)
              &trans &trans &trans   &trans &trans &trans
             >;
         };
